@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AdKiller: blocks ads and skips video ads in Chrome</title>
+<link rel="icon" href="128.png">
+<style>
+  :root { --red: #e8323c; --bg: #15161a; --card: #202228; --text: #f2f3f5; --dim: #a7acb6; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.6 system-ui, sans-serif; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+  nav { display: flex; align-items: center; gap: 10px; padding: 18px 0; font-weight: 700; }
+  nav img { width: 32px; }
+  h1 { font-size: clamp(34px, 6vw, 54px); line-height: 1.1; margin: 0 0 18px; }
+  h2 { margin: 0 0 16px; }
+  p { margin: 0 0 14px; color: var(--dim); }
+  a { color: var(--text); }
+  .hero { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; padding: 48px 0 72px; }
+  .btn { display: inline-block; background: var(--red); color: #fff; padding: 13px 22px; border-radius: 10px; text-decoration: none; font-weight: 600; }
+  .browser { background: var(--card); border-radius: 14px; padding: 10px; min-height: 500px; position: relative; }
+  .bar { display: flex; align-items: center; gap: 10px; }
+  .url { flex: 1; background: var(--bg); border-radius: 20px; padding: 5px 14px; font-size: 13px; color: var(--dim); }
+  .ext { background: none; border: 0; padding: 4px; border-radius: 6px; cursor: pointer; }
+  .ext:hover, .ext[aria-expanded=true] { background: #353841; }
+  .ext img { width: 26px; display: block; }
+  #popup { position: absolute; top: 52px; right: 10px; width: min(300px, calc(100% - 20px)); border-radius: 12px; box-shadow: 0 20px 60px #000c; }
+  .hint { position: absolute; left: 24px; bottom: 16px; font-size: 13px; margin: 0; }
+  .states { position: absolute; left: 20px; top: 70px; display: grid; gap: 8px; }
+  .states button { font: 13px system-ui, sans-serif; background: var(--bg); color: var(--dim); border: 1px solid #3a3d46; border-radius: 8px; padding: 6px 10px; cursor: pointer; }
+  .states button[aria-pressed=true] { border-color: var(--red); color: var(--text); }
+  section { padding: 40px 0; border-top: 1px solid #2b2d34; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+  .card { background: var(--card); border-radius: 14px; padding: 20px; }
+  .card h3 { margin: 0 0 8px; font-size: 18px; }
+  .card p { margin: 0; font-size: 15px; }
+  li { color: var(--dim); }
+  .steps { padding-left: 22px; } .steps li { margin-bottom: 18px; } .steps h3 { margin: 0 0 4px; font-size: 18px; color: var(--text); }
+  code { background: var(--card); padding: 6px 10px; border-radius: 8px; color: var(--text); }
+  .copy { font: 13px system-ui, sans-serif; background: #34363f; color: var(--text); border: 0; border-radius: 8px; padding: 7px 12px; cursor: pointer; }
+  footer { padding: 28px 0 48px; font-size: 14px; color: var(--dim); }
+  @media (max-width: 760px) { .hero { grid-template-columns: 1fr; } .states { top: auto; bottom: 48px; } }
+</style>
+<div class="wrap">
+  <nav><img src="128.png" alt="">AdKiller</nav>
+  <div class="hero">
+    <div>
+      <h1>Blocks ads and skips video ads</h1>
+      <p>A Chrome extension. Ad servers are blocked, empty ad boxes are hidden, and video ads go black and silent while it jumps past them.</p>
+      <p>Free for one day, then $10 a month.</p>
+      <a class="btn" href="adkiller.zip" download>Download for Chrome</a>
+      <p style="margin-top:14px"><a href="#install">How to add it to Chrome</a></p>
+    </div>
+    <div class="browser">
+      <div class="bar">
+        <span class="url">your-favourite-site.com</span>
+        <button class="ext" id="icon" aria-label="Open AdKiller" aria-expanded="true"><img src="128.png" alt=""></button>
+      </div>
+      <div class="states" id="states">
+        <button data-img="p-trial.png" aria-pressed="true">Free day</button>
+        <button data-img="p-over.png" aria-pressed="false">Trial over</button>
+        <button data-img="p-paid.png" aria-pressed="false">Subscribed</button>
+      </div>
+      <img id="popup" src="p-trial.png" alt="The AdKiller popup">
+      <p class="hint">Click the toolbar icon to open and close it.</p>
+    </div>
+  </div>
+  <section>
+    <h2>What it does</h2>
+    <div class="cards">
+      <div class="card"><h3>Blocks ad requests</h3><p>Uses a list built from EasyList, so most banners and popups never load.</p></div>
+      <div class="card"><h3>Skips video ads</h3><p>Sound off, black screen, jump ahead. Your sound and picture come back after.</p></div>
+      <div class="card"><h3>Prime Video</h3><p>Removes ad breaks before the player loads them.</p></div>
+      <div class="card"><h3>Stays private</h3><p>Nothing about the pages you visit leaves your computer. Your license key goes to Gumroad to be checked.</p></div>
+    </div>
+  </section>
+  <section>
+    <h2>What it can miss</h2>
+    <p>Sites change their players without notice, so it can miss an ad until it is updated. You may see a moment of an ad before it is caught, or miss a few seconds of the show after one. Most live streams refuse to be skipped. Skipping ads may break a streaming service's terms of use.</p>
+  </section>
+  <section>
+    <h2>Other browsers</h2>
+    <div class="cards">
+      <div class="card"><h3>Edge, Brave and Opera</h3><p>Use the Chrome steps below. The extensions page is edge://extensions, brave://extensions or opera://extensions.</p></div>
+      <div class="card"><h3>Firefox</h3><p id="firefox">A one-click install is not available yet.</p></div>
+      <div class="card"><h3>Safari</h3><p>Not available yet.</p></div>
+    </div>
+  </section>
+  <section id="install">
+    <h2>Add AdKiller to Chrome</h2>
+    <p>No Chrome Web Store needed. It takes about two minutes on a computer. Phones and tablets cannot add Chrome extensions.</p>
+    <ol class="steps">
+      <li><h3>Download the zip</h3><p><a class="btn" href="adkiller.zip" download>Download AdKiller 1.0.1</a></p></li>
+      <li><h3>Unzip it</h3><p>Mac: double-click <b>adkiller.zip</b> in Downloads. Windows: right-click it and choose <b>Extract All</b>.</p>
+        <p>Move the <b>adkiller</b> folder somewhere you will keep it. Chrome runs the extension from that folder, so deleting it removes AdKiller.</p></li>
+      <li><h3>Open the extensions page</h3><p>Copy this address, paste it into Chrome's address bar and press Enter.</p>
+        <p><code>chrome://extensions</code> <button class="copy" id="copy" type="button">Copy</button></p></li>
+      <li><h3>Turn on Developer mode</h3><p>The switch is at the top right of that page.</p></li>
+      <li><h3>Load the folder</h3><p>Click <b>Load unpacked</b> at the top left and choose the <b>adkiller</b> folder, the one with <b>manifest.json</b> in it.</p></li>
+      <li><h3>Pin it</h3><p>Click the puzzle-piece icon next to the address bar, then the pin beside AdKiller.</p></li>
+      <li><h3>Start watching</h3><p>Reload any tabs that were open. It runs free for one day. Click the AdKiller icon to see the time left.</p></li>
+      <li><h3>Keep it after the free day</h3><p><a href="https://sonudaryani.gumroad.com/l/adkiller">Subscribe for $10 a month</a>, then paste the license key into the popup and press <b>Activate</b>.</p></li>
+    </ol>
+    <h3>If something goes wrong</h3>
+    <ul>
+      <li>"Manifest file is missing": you picked the wrong folder. Choose the one that has manifest.json directly inside it.</li>
+      <li>Ads still show: reload the tab, and turn off other ad blockers while you check.</li>
+      <li>Chrome warns about developer mode extensions: this is normal for extensions added this way.</li>
+      <li>Updates are not automatic. Download the new zip, replace the folder's contents and press the reload arrow on the extensions page.</li>
+    </ul>
+  </section>
+  <footer><a href="https://gist.github.com/sonu-daryani/e3b14a4c8f0dd39c34b3386e23b91a1b">Privacy policy</a>. Block list includes <a href="https://easylist.to/">EasyList</a> by The EasyList authors, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</footer>
+</div>
+<script>
+  const icon = document.getElementById('icon'), popup = document.getElementById('popup');
+  const states = document.querySelectorAll('#states button');
+  const open = (yes) => { popup.hidden = !yes; icon.setAttribute('aria-expanded', yes); };
+  icon.addEventListener('click', () => open(popup.hidden));
+  states.forEach((button) => button.addEventListener('click', () => {
+    states.forEach((b) => b.setAttribute('aria-pressed', b === button));
+    popup.src = button.dataset.img;
+    open(true);
+  }));
+  const copy = document.getElementById('copy');
+  copy.addEventListener('click', () => navigator.clipboard.writeText('chrome://extensions').then(() => { copy.textContent = 'Copied'; }));
+  // The button appears once the file Mozilla signed is on the site; Firefox rejects an unsigned one.
+  fetch('adkiller.xpi', { method: 'HEAD' }).then(({ ok }) => {
+    if (ok) document.getElementById('firefox').innerHTML = '<a class="btn" href="adkiller.xpi">Add to Firefox</a>';
+  });
+</script>
+</html>
